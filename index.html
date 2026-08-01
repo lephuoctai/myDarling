@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Half Year Recap</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Quicksand:wght@400;500;700&family=Caveat:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            background:
+                linear-gradient(180deg,
+                    #FFF8FB 0%,
+                    #FFFDFE 100%);
+
+            font-family: 'Quicksand', sans-serif;
+
+            color: #5b4b50;
+
+            overflow-x: hidden;
+
+        }
+
+        img {
+
+            width: 100%;
+            display: block;
+
+        }
+
+        :root {
+
+            --pink: #F8D7E4;
+            --pink2: #FFEAF3;
+            --text: #5B4B50;
+
+            --shadow:
+                0 18px 35px rgba(0, 0, 0, .08);
+
+        }
+
+        .container {
+
+            width: min(430px, 100%);
+            margin: auto;
+            position: relative;
+
+        }
+
+        /*================ HERO ================*/
+
+        .hero {
+
+            height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            position: relative;
+
+            padding: 32px;
+
+        }
+
+        .hero h1 {
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 42px;
+
+            color: #8B6070;
+
+            line-height: 1.2;
+
+        }
+
+        .hero .date {
+
+            margin-top: 22px;
+
+            letter-spacing: 2px;
+
+            line-height: 2;
+
+            color: #9a6477;
+
+        }
+
+        .hero p {
+
+            margin-top: 30px;
+
+            line-height: 1.9;
+
+            color: #666;
+
+        }
+
+        .scroll-tip {
+
+            position: absolute;
+
+            bottom: 42px;
+
+            font-size: 14px;
+
+            color: #aa7b8d;
+
+            animation: floatArrow 2s infinite;
+
+        }
+
+        @keyframes floatArrow {
+
+            0%,
+            100% {
+
+                transform: translateY(0);
+
+            }
+
+            50% {
+
+                transform: translateY(10px);
+
+            }
+
+        }
+
+        /*================ TIMELINE ================*/
+
+        .timeline {
+
+            position: relative;
+
+            padding-bottom: 180px;
+
+        }
+
+        .rope {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 42px;
+
+            height: 100%;
+
+            background: url("images/rope.png") center top repeat-y;
+
+            background-size: 100% auto;
+
+            z-index: -1;
+
+        }
+
+        .memory {
+
+            position: relative;
+
+            min-height: 420px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 60px 20px;
+
+        }
+
+        .memory.left {
+
+            flex-direction: row;
+
+        }
+
+        .memory.right {
+
+            flex-direction: row-reverse;
+
+        }
+
+        /*================ PHOTO ================*/
+
+        .photo {
+
+            width: 180px;
+
+            background: white;
+
+            padding: 10px 10px 26px;
+
+            border-radius: 8px;
+
+            box-shadow: var(--shadow);
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+        .photo img {
+
+            border-radius: 4px;
+
+        }
+
+        .photo::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -8px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%) rotate(-5deg);
+
+            width: 78px;
+
+            height: 18px;
+
+            background: #F9D7E3;
+
+            border-radius: 3px;
+
+            opacity: .85;
+
+        }
+
+        .left .photo {
+
+            transform: rotate(-7deg);
+
+        }
+
+        .right .photo {
+
+            transform: rotate(6deg);
+
+        }
+
+        /*================ TEXT ================*/
+
+        .content {
+
+            width: 165px;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+        .content h2 {
+
+            font-size: 22px;
+
+            color: #9A6477;
+
+            margin-bottom: 12px;
+
+        }
+
+        .content p {
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            color: #555;
+
+        }
+
+        /*================ NODE ================*/
+
+        .node {
+
+            position: absolute;
+
+            left: 50%;
+
+            top: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            width: 22px;
+
+            height: 22px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            border: 4px solid #d7b486;
+
+            z-index: 5;
+
+        }
+
+        /*================ STICKER ================*/
+
+        .sticker {
+
+            position: absolute;
+
+            font-size: 22px;
+
+            opacity: .35;
+
+            user-select: none;
+
+        }
+
+        .s1 {
+
+            top: 40px;
+            left: 20px;
+
+        }
+
+        .s2 {
+
+            right: 25px;
+            top: 180px;
+
+        }
+
+        .s3 {
+
+            left: 15px;
+            bottom: 140px;
+
+        }
+
+        /*================ LETTER =================*/
+
+        .letter-section {
+
+            position: relative;
+
+            padding: 0 22px 140px;
+
+            z-index: 3;
+
+        }
+
+        .letter {
+
+            position: relative;
+
+            background: #FFFDF8;
+
+            border-radius: 20px;
+
+            padding: 34px;
+
+            box-shadow:
+
+                0 18px 45px rgba(0, 0, 0, .08);
+
+            overflow: hidden;
+
+        }
+
+        .letter::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            border: 1px solid #0000000d;
+
+            border-radius: 20px;
+
+            pointer-events: none;
+
+        }
+
+        .letter-date {
+
+            color: #bf8fa0;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+
+        }
+
+        .letter h2 {
+
+            font-family: "Caveat", cursive;
+
+            font-size: 42px;
+
+            color: #8B6070;
+
+            margin-bottom: 20px;
+
+        }
+
+        .letter p {
+
+            line-height: 2;
+
+            color: #555;
+
+            font-size: 16px;
+
+        }
+
+        .sign {
+
+            margin-top: 45px;
+
+            text-align: right;
+
+            font-family: "Caveat", cursive;
+
+            font-size: 36px;
+
+            color: #8B6070;
+
+        }
+
+        /*================ SCRAPBOOK =================*/
+
+        .photo:nth-child(1) {
+
+            transform: rotate(-6deg);
+
+        }
+
+        .memory:nth-child(even) .photo {
+
+            transform: rotate(5deg);
+
+        }
+
+        .memory:nth-child(odd) .photo {
+
+            transform: rotate(-5deg);
+
+        }
+
+        /*================ FADE =================*/
+
+        .memory,
+        .letter-section {
+
+            opacity: 0;
+
+            transform: translateY(70px);
+
+            transition:
+
+                opacity .9s ease,
+
+                transform .9s ease;
+
+        }
+
+        .show {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <audio id="bgm" src="music/bg.mp3" loop autoplay preload="auto" type="audio/mpeg"></audio>
+        </audio>
+
+        <section class="hero">
+
+            <div class="sticker s1">🌸</div>
+            <div class="sticker s2">✨</div>
+            <div class="sticker s3">🌸</div>
+            <div class="sticker s4">✨</div>
+            <div class="sticker s5">🌸</div>
+
+            <h1>
+                My Darling
+                <br>
+
+                Recap
+
+            </h1>
+
+            <div class="date">
+
+                25 · 09 · 2025
+
+                <br>
+
+                ↓
+
+                <br>
+
+                03 · 05 · 2026
+
+            </div>
+
+            <p>
+
+                Cảm ơn mình
+
+                <br>
+
+                vì đã đi được tới đây.
+
+            </p>
+
+            <div class="scroll-tip">
+
+                ↓ Vuốt lên
+
+            </div>
+
+        </section>
+
+        <section class="timeline">
+
+            <div class="rope"></div>
+
+            <!-- MEMORY 01 -->
+
+            <section class="memory left">
+
+                <div class="photo">
+
+                    <img src="images/1.png">
+
+                </div>
+
+                <div class="node"></div>
+
+                <div class="content">
+
+                    <h2>01.</h2>
+
+                    <p>
+
+                        Có lẽ đây là kĩ niệm khó quên nhất nèe. Ngày đó em vô tình biến mất đến nỗi đã huy động cả thế giới để tìm em. 
+                        <br>
+                        Con heooo
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- MEMORY 02 -->
+
+            <section class="memory right">
+
+                <div class="photo">
+
+                    <img src="images/2.png">
+
+                </div>
+
+                <div class="node"></div>
+
+                <div class="content">
+
+                    <h2>02.</h2>
+
+                    <p>
+
+                        Lần đầu tiên chúng mình xác nhận mối quan hệ, dành thời gian chọn đồ đôi rồi đi xem văn nghệ cùng nhau nè. Ngày mà anh công bố với mọi người xung quanh em là của toii.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- MEMORY 03 -->
+
+            <section class="memory left">
+
+                <div class="photo">
+
+                    <img src="images/3.png">
+
+                </div>
+
+                <div class="node"></div>
+
+                <div class="content">
+
+                    <h2>03.</h2>
+
+                    <p>
+
+                        Đây có lẽ là sticker được anh thích nhất, cảm giác được ôm em vào lòng . .
+
+                    </p>
+
+                </div>
+
+            </section>
+            <!-- MEMORY 04 -->
+
+            <section class="memory right">
+
+                <div class="photo">
+
+                    <img src="images/4.png" alt="Memory 04">
+
+                </div>
+
+                <div class="node"></div>
+
+                <div class="content">
+
+                    <h2>04.</h2>
+
+                    <p>
+
+                        Bé thỏ ngốc, sao em lại khờ vậy. Anh muốn có con Zịt
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- MEMORY 05 -->
+
+            <section class="memory left">
+
+                <div class="photo">
+
+                    <img src="images/5.png" alt="Memory 05">
+
+                </div>
+
+                <div class="node"></div>
+
+                <div class="content">
+
+                    <h2>05.</h2>
+
+                    <p>
+
+                        Liệu ngày anh rời đi, em có lại làm tổn thương thêm ai khác không nèe? 
+                        Hãy cho cơ thể và tâm hồn em thêm thời gian. Chúng cũng cần được nghỉ ngơi sau những biến cố vỗ đến. 
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- MEMORY 06 -->
+
+            <section class="memory right">
+
+                <div class="photo">
+
+                    <img src="images/6.png" alt="Memory 06">
+
+                </div>
+
+                <div class="node"></div>
+
+                <div class="content">
+
+                    <h2>06.</h2>
+
+                    <p>
+
+                        Anh hiểu rằng em đang không ổn, em vẫn sợ đối mặt với quá khứ em tạo ra. <br> Việc gì em có thể làm hãy bước lên trước anh, còn việc không thể hãy cứ lùi về sau anh <3.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- SPACE BEFORE LETTER -->
+
+            <section style="height:220px;position:relative;">
+
+                <div class="node" style="top:110px;"></div>
+
+            </section>
+
+            <!-- LETTER -->
+
+            <section class="letter-section">
+
+                <div class="letter">
+
+                    <div class="letter-date">
+
+                        01 · 08 · 2026
+
+                    </div>
+
+                    <h2>
+
+                        Try to be better
+
+                    </h2>
+
+                    <p>
+                        Anh đang lắng nghe và cải thiện bản thân mình từng ngày, để có thể trở thành một người đàn ông tốt hơn, một người bạn trai tốt hơn, một người yêu tốt hơn.
+                        Anh cũng mong em sẽ làm được điều đó, để chúng mình dành phiên bản tốt nhất cho nhau.
+                        
+                        <br>
+                        <br>
+                    <div class="photo" style="width: 100%; max-width: 300px; margin: 0 auto;">
+
+                        <img src="images/7.png" alt="09.07.2026">
+
+                    </div>
+
+                    </p>
+
+                    <div class="sign">
+
+                        Tài
+
+                        <br>
+
+                        ♡
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </div>
+    <script>
+
+        /*==================================================
+            BACKGROUND MUSIC
+        ==================================================*/
+
+        const bgm = document.getElementById("bgm");
+
+        function startMusic() {
+
+            bgm.volume = 0.25;
+
+            bgm.play().catch(() => { });
+
+            window.removeEventListener("touchstart", startMusic);
+            window.removeEventListener("click", startMusic);
+            window.removeEventListener("scroll", startMusic);
+
+        }
+
+        window.addEventListener("touchstart", startMusic, { once: true });
+        window.addEventListener("click", startMusic, { once: true });
+        window.addEventListener("scroll", startMusic, { once: true });
+
+
+        /*==================================================
+            FADE IN
+        ==================================================*/
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        }, {
+            threshold: .15
+        });
+
+        document
+            .querySelectorAll(".memory,.letter-section")
+            .forEach(item => observer.observe(item));
+
+
+        /*==================================================
+            AUTO ROPE HEIGHT
+        ==================================================*/
+
+        const rope = document.querySelector(".rope");
+
+        function updateRope() {
+
+            rope.style.height =
+                document.querySelector(".timeline").scrollHeight + "px";
+
+        }
+
+        window.addEventListener("load", updateRope);
+
+        window.addEventListener("resize", updateRope);
+
+
+        /*==================================================
+            PHOTO FLOAT
+        ==================================================*/
+
+        document.querySelectorAll(".photo").forEach((photo, index) => {
+
+            photo.animate([
+
+                {
+
+                    transform: index % 2 == 0 ?
+
+                        "rotate(-6deg) translateY(0px)"
+
+                        :
+
+                        "rotate(6deg) translateY(0px)"
+
+                },
+
+                {
+
+                    transform: index % 2 == 0 ?
+
+                        "rotate(-4deg) translateY(-6px)"
+
+                        :
+
+                        "rotate(4deg) translateY(-6px)"
+
+                },
+
+                {
+
+                    transform: index % 2 == 0 ?
+
+                        "rotate(-6deg) translateY(0px)"
+
+                        :
+
+                        "rotate(6deg) translateY(0px)"
+
+                }
+
+            ], {
+
+                duration: 7000 + index * 500,
+
+                iterations: Infinity,
+
+                easing: "ease-in-out"
+
+            });
+
+        });
+
+
+        /*==================================================
+            PHOTO SCALE
+        ==================================================*/
+
+        document.querySelectorAll(".photo img").forEach((img, index) => {
+
+            if (index % 2 === 0) {
+
+                img.animate([
+
+                    {
+
+                        transform: "scale(1)"
+
+                    },
+
+                    {
+
+                        transform: "scale(1.05)"
+
+                    },
+
+                    {
+
+                        transform: "scale(1)"
+
+                    }
+
+                ], {
+
+                    duration: 8000,
+
+                    iterations: Infinity,
+
+                    easing: "ease-in-out"
+
+                });
+
+            }
+
+        });
+
+
+        /*==================================================
+            PARALLAX STICKERS
+        ==================================================*/
+
+        const stickers = document.querySelectorAll(".sticker");
+
+        window.addEventListener("scroll", () => {
+
+            let y = window.scrollY;
+
+            stickers.forEach((item, index) => {
+
+                item.style.transform =
+
+                    `translateY(${y * (0.05 + index * 0.015)}px)`;
+
+            });
+
+        });
+
+
+        /*==================================================
+            SCROLL PROGRESS
+        ==================================================*/
+
+        window.addEventListener("scroll", () => {
+
+            const max =
+
+                document.body.scrollHeight -
+
+                window.innerHeight;
+
+            const percent =
+
+                window.scrollY / max;
+
+            document.documentElement.style.setProperty(
+
+                "--scroll",
+
+                percent
+
+            );
+
+        });
+
+
+        /*==================================================
+            TAP PHOTO
+        ==================================================*/
+
+        document.querySelectorAll(".photo").forEach(card => {
+
+            card.addEventListener("click", () => {
+
+                card.animate([
+
+                    {
+
+                        transform:
+
+                            card.style.transform +
+
+                            " scale(1)"
+
+                    },
+
+                    {
+
+                        transform:
+
+                            card.style.transform +
+
+                            " scale(1.08)"
+
+                    },
+
+                    {
+
+                        transform:
+
+                            card.style.transform +
+
+                            " scale(1)"
+
+                    }
+
+                ], {
+
+                    duration: 350
+
+                });
+
+            });
+
+        });
+
+
+        /*==================================================
+            LETTER APPEAR
+        ==================================================*/
+
+        const letter = document.querySelector(".letter");
+
+        const letterObserver = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    letter.animate([
+
+                        {
+
+                            opacity: 0,
+
+                            transform:
+
+                                "translateY(40px)"
+
+                        },
+
+                        {
+
+                            opacity: 1,
+
+                            transform:
+
+                                "translateY(0)"
+
+                        }
+
+                    ], {
+
+                        duration: 900,
+
+                        fill: "forwards",
+
+                        easing: "ease"
+
+                    });
+
+                }
+
+            });
+
+        }, {
+            threshold: .3
+        });
+
+        letterObserver.observe(letter);
+
+
+        /*==================================================
+            HERO FADE
+        ==================================================*/
+
+        const hero = document.querySelector(".hero");
+
+        window.addEventListener("scroll", () => {
+
+            hero.style.opacity =
+
+                1 - window.scrollY / 500;
+
+        });
+
+
+        /*==================================================
+            END MESSAGE
+        ==================================================*/
+
+        const end = document.createElement("div");
+
+        end.innerHTML = `
+
+            <div
+            style="
+            z-index: 0;
+            background: #fff8f9;
+            padding:80px 20px;
+
+            text-align:center;
+
+            font-size:15px;
+
+            color:#9a7a88;
+
+            line-height:2;
+
+            ">
+
+            ♡
+
+            <br><br>
+
+            Mừng ngày quốc tế bạn gái 01/08 nè
+
+            <br>
+
+            Mong hành trình mới bé mạnh mẽ hơn, đầu tư phát triển không chỉ về mối quan hệ mà còn về bản thân nữa nha. Cố gắng học tập, làm việc, rèn luyện sức khỏe, chăm sóc bản thân và gia đình. Chúc bé luôn vui vẻ, hạnh phúc và bình an.
+
+            <br><br>
+
+            Mong chúng mình sẽ cùng rực rỡ nhen !!
+
+            </div>
+
+            `;
+
+        document
+            .querySelector(".timeline")
+            .appendChild(end);
+
+    </script>
+
+</body>
+
+</html>
